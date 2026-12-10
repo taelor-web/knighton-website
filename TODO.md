@@ -5,11 +5,6 @@ See `DOMAIN-SWITCH.md` for the cutover itself.
 
 ## Before go-live
 
-- [ ] **Link preview images (`og:image`).** No page sets one, so links shared in
-      texts, Slack, LinkedIn and Facebook show no picture. Add `og:image`,
-      `og:url`, `og:type` and `twitter:card` to every page, using absolute
-      `https://knightonarchitecture.com/...` URLs. Pages other than the home page
-      also need `og:title` / `og:description`.
 - [ ] **Patey Aviation fly-through video** (`assets/video/patey-aviation-flythrough.mp4`)
       is 47.8 MB, slow on phones. Re-encode smaller (~15–20 MB) or embed it from
       YouTube instead.
@@ -42,6 +37,10 @@ See `DOMAIN-SWITCH.md` for the cutover itself.
 - [x] **Old v1 pages redirect** (`working-1.html`, `our-team/*.html` bios) to
       their v2 pages; each bio opens that person's profile on `our-team.html`.
 - [x] **404 page, `sitemap.xml`, `robots.txt`** added (2026-12-10).
+- [x] **Link preview tags** (2026-12-10). All 33 main pages have `og:image`,
+      `og:url`, `og:type` and `twitter:card`, using each page's hero photo and
+      absolute `https://knightonarchitecture.com/...` URLs. Images show in
+      previews once the domain points here. New pages need the same tags.
 - [x] **`site.js` cache-busting** `?v=` added on the project pages (2026-12-10).
 - [x] **Fonts.** Dropped the Adobe Fonts plan: the v2 design uses Barlow
       Condensed, Instrument Sans and IBM Plex Mono from Google Fonts, which are
