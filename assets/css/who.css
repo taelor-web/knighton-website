@@ -191,6 +191,8 @@ body.modal-open { overflow: hidden; }
   .team .intro { margin-bottom: 20px; }
 }
 .team .intro h2.kicker { margin: 0; } /* "The team" in the small label style, on its own line */
+/* "Who we are" and "The team" labels a little larger than the site's 15px kicker */
+.wa-intro .kicker, .team .intro h2.kicker { font-size: 18px; }
 
 /* Wider profile pop-up (wider than tall), with a bigger text column so the bio has room to breathe */
 @media (min-width: 861px) {
