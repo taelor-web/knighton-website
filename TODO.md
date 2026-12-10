@@ -5,9 +5,8 @@ See `DOMAIN-SWITCH.md` for the cutover itself.
 
 ## Before go-live
 
-- [ ] **Patey Aviation fly-through video** (`assets/video/patey-aviation-flythrough.mp4`)
-      is 47.8 MB, slow on phones. Re-encode smaller (~15–20 MB) or embed it from
-      YouTube instead.
+- [ ] Final check of the preview at https://taelor-web.github.io/knighton-website/,
+      then follow `DOMAIN-SWITCH.md`.
 
 ## After go-live
 
@@ -41,6 +40,8 @@ See `DOMAIN-SWITCH.md` for the cutover itself.
       `og:url`, `og:type` and `twitter:card`, using each page's hero photo and
       absolute `https://knightonarchitecture.com/...` URLs. Images show in
       previews once the domain points here. New pages need the same tags.
+- [x] **Patey Aviation fly-through video** re-encoded (2026-12-10) from 47.8 MB
+      1080p to 16.7 MB 720p H.264 (two-pass, faststart), visually the same.
 - [x] **`site.js` cache-busting** `?v=` added on the project pages (2026-12-10).
 - [x] **Fonts.** Dropped the Adobe Fonts plan: the v2 design uses Barlow
       Condensed, Instrument Sans and IBM Plex Mono from Google Fonts, which are
