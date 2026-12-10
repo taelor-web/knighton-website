@@ -1,11 +1,12 @@
 # Knighton Architecture website
 
 The Knighton Architecture site (v2 design), as plain HTML/CSS/JS so it can be
-hosted anywhere for free and edited with Claude. It replaces the Squarespace site
-at knightonarchitecture.com.
+hosted anywhere for free and edited with Claude. It replaced the Squarespace
+site in December 2026.
 
+Live: https://knightonarchitecture.com/
 Repo: `taelor-web/knighton-website`, hosted on GitHub Pages from the `main` branch root.
-Preview: https://taelor-web.github.io/knighton-website/ (the live domain is still on Squarespace; see `DOMAIN-SWITCH.md`).
+The `CNAME` file sets the domain; DNS details and rollback are in `DOMAIN-SWITCH.md`.
 
 ## Preview and publish
 

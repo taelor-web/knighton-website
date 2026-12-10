@@ -1,103 +1,48 @@
-# Domain switch checklist: knightonarchitecture.com → GitHub Pages
+# Domain switch: knightonarchitecture.com → GitHub Pages
 
-**Not done yet.** The live site is still on Squarespace. Work through this list
-only when you're ready to cut over.
+**Done 2026-12-10.** knightonarchitecture.com is served by GitHub Pages from this
+repo (`main` branch root). The `CNAME` file holds the domain; don't delete it.
+The old `taelor-web.github.io/knighton-website/` address redirects to the domain.
 
-## What the domain looks like today (checked 2026-10-07)
+## DNS now (Squarespace Domains → knightonarchitecture.com → DNS)
 
-| Record | Current value | Action at cutover |
-|---|---|---|
-| Nameservers | `ns-cloud-d1..d4.googledomains.com` (Google Domains, now run by Squarespace Domains) | Keep. Edit records there. |
-| `@` A | `198.185.159.144`, `198.185.159.145`, `198.49.23.144` (Squarespace) | **Replace** with GitHub's (below) |
-| `www` CNAME | `ext-sq.squarespace.com` | **Replace** with `taelor-web.github.io` |
-| MX | `aspmx.l.google.com` + alts (Google Workspace email) | **Do not touch** |
-| TXT | `v=spf1 include:_spf.google.com ~all`, `MS=ms12011913` | **Do not touch** |
-
-Email runs on Google Workspace and is independent of the website. Only change
-the `@` A/AAAA records and the `www` CNAME.
-
-## 0. Before you start
-
-- [x] Videos no longer stream from Squarespace (done 2026-10-07).
-- [ ] Review the open items in `TODO.md`.
-- [ ] Check the preview at https://taelor-web.github.io/knighton-website/ one
-      last time.
-- [ ] Screenshot or export the full DNS record list in Squarespace Domains, so
-      you can roll back.
-- [ ] Optional: lower the TTL on the `@` and `www` records to 300 seconds a day
-      ahead, so the switch (and any rollback) propagates fast.
-
-## 1. Verify the domain with GitHub (prevents domain takeover)
-
-- [ ] GitHub → Settings (your account) → Pages → **Add a domain** →
-      `knightonarchitecture.com`.
-- [ ] GitHub shows a TXT record (`_github-pages-challenge-taelor-web` = some
-      code). Add it in Squarespace Domains DNS, then click **Verify**.
-
-## 2. Add the CNAME file
-
-- [ ] Create a file named `CNAME` at the repo root containing exactly one line:
-
-      knightonarchitecture.com
-
-- [ ] Commit and push ("Add CNAME for knightonarchitecture.com"). Or set it in
-      repo Settings → Pages → Custom domain, which commits the file for you.
-
-Note: once the custom domain is set, the `taelor-web.github.io/knighton-website/`
-preview URL redirects to the real domain.
-
-## 3. Change DNS (Squarespace Domains → knightonarchitecture.com → DNS)
-
-Delete the Squarespace website records (the "Squarespace Defaults" preset) and
-add:
+Nameservers stay `ns-cloud-d1..d4.googledomains.com` (Squarespace Domains).
+The "Squarespace Defaults" preset was replaced; these custom records serve the site:
 
 | Type | Host | Value |
 |---|---|---|
-| A | `@` | `185.199.108.153` |
-| A | `@` | `185.199.109.153` |
-| A | `@` | `185.199.110.153` |
-| A | `@` | `185.199.111.153` |
-| AAAA | `@` | `2606:50c0:8000::153` |
-| AAAA | `@` | `2606:50c0:8001::153` |
-| AAAA | `@` | `2606:50c0:8002::153` |
-| AAAA | `@` | `2606:50c0:8003::153` |
+| A | `@` | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
 | CNAME | `www` | `taelor-web.github.io` |
+| TXT | `_github-pages-challenge-taelor-web` | GitHub domain verification. **Keep it**: it stops anyone else claiming the domain on GitHub Pages. |
 
-Do not use wildcard (`*`) records.
+Everything else is unchanged and must stay: Google Workspace email (MX, SPF,
+`google._domainkey`), SendGrid, the Google app CNAMEs, `feasibility` / `grif*`
+A records, `MS=ms12011913`, and the Squarespace Domain Connect preset.
 
-Check propagation:
+## Checklist
 
-```bash
-nslookup knightonarchitecture.com
-```
-
-```bash
-nslookup www.knightonarchitecture.com
-```
-
-## 4. Turn on HTTPS
-
-- [ ] Repo → Settings → Pages. Wait for the DNS check to go green (minutes to
-      a few hours). GitHub then issues a Let's Encrypt certificate.
-- [ ] Tick **Enforce HTTPS** (greyed out until the certificate exists — wait
-      and retry, up to ~24 h).
+- [x] Verify the domain on GitHub (account Settings → Pages → Verified domains).
+- [x] Add `CNAME` file (commit "Add CNAME for knightonarchitecture.com").
+- [x] Replace the Squarespace website records with GitHub's (above).
+- [ ] HTTPS certificate issued, then **Enforce HTTPS** ticked (repo Settings → Pages).
 - [ ] Test `http://`, `https://`, `www.` and bare domain all land on
       `https://knightonarchitecture.com/`.
+- [ ] Submit `https://knightonarchitecture.com/sitemap.xml` in Google Search Console.
+- [ ] Spot-check pages and old Google result links for a few days.
 
-## 5. Squarespace
+## Squarespace
 
-- [ ] **Do not cancel the domain.** The domain registration lives in Squarespace
-      Domains (separate from the website plan). Keep it, or transfer it to
-      another registrar later. Keep auto-renew on.
-- [ ] Spot-check pages, project links and Google search result links on the new
-      site for a few days.
-- [ ] Only after the videos are re-hosted and the new site has run cleanly for a
-      week or two: cancel the Squarespace **website** subscription.
-- [ ] Before cancelling, export anything you still want (blog posts, form
-      submissions, original images).
+- **Do not cancel the domain.** The registration lives in Squarespace Domains,
+  separate from the website plan. Keep auto-renew on (or transfer it later).
+- After the new site has run cleanly for a week or two, cancel the Squarespace
+  **website** subscription. Export anything you still want first (blog posts,
+  form submissions, original images). Nothing on this site loads from Squarespace.
 
 ## Rollback
 
-Put the Squarespace records back (A: `198.185.159.144`, `198.185.159.145`,
-`198.49.23.144`; `www` CNAME: `ext-sq.squarespace.com`) and remove the custom
-domain in repo Settings → Pages.
+In Squarespace DNS, delete the GitHub A/AAAA records and the `www` CNAME, then
+**Add preset → Squarespace Defaults** (or add by hand: A `@` →
+`198.185.159.144`, `198.185.159.145`, `198.49.23.144`, `198.49.23.145`;
+CNAME `www` → `ext-sq.squarespace.com`). Then remove the custom domain in repo
+Settings → Pages (or delete `CNAME`). Changes take up to 4 hours to spread.

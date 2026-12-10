@@ -3,12 +3,11 @@
 Items to finish before (or after) moving knightonarchitecture.com off Squarespace.
 See `DOMAIN-SWITCH.md` for the cutover itself.
 
-## Before go-live
+## After go-live (site went live 2026-12-10)
 
-- [ ] Final check of the preview at https://taelor-web.github.io/knighton-website/,
-      then follow `DOMAIN-SWITCH.md`.
-
-## After go-live
+- [ ] Finish the HTTPS / Search Console items in `DOMAIN-SWITCH.md`.
+- [ ] Cancel the Squarespace **website** plan after a week or two of clean
+      running. Keep the domain registration.
 
 - [ ] **Clean up leftover Squarespace project URLs** and add redirects. For
       example `work/project-one-ephnc-yfl6w` = The Creamery. GitHub Pages has no
