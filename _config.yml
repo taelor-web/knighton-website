@@ -1,0 +1,9 @@
+# GitHub Pages build settings. Keeps internal notes and tools off the live site.
+exclude:
+  - CLAUDE.md
+  - PUBLISH-LOG.md
+  - README.md
+  - TODO.md
+  - DOMAIN-SWITCH.md
+  - tools
+  - _markup
