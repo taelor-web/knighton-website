@@ -57,7 +57,10 @@
       text: "Perched on one of the highest lots in the Provo foothills, a Southern California inspired home with a rooftop deck and views across Utah Valley." },
     payson: { img: "assets/img/17335257_Payson_Home_Night.jpg", alt: "Payson High-Performance Residence at night",
       tag: "Custom Single-Family · Payson, UT", title: "Payson High-Performance Residence", href: "work/patey-aviation-park-3zzr2.html",
-      text: "An energy-efficient, high-performance custom home in Payson, designed for comfort in every season." }
+      text: "An energy-efficient, high-performance custom home in Payson, designed for comfort in every season." },
+    mapleview: { img: "assets/img/maple-view-drone-2025-12.jpg", alt: "Maple View Residence from the air, with Maple Mountain behind",
+      tag: "Custom Single-Family · Mapleton, UT", title: "Maple View Residence", href: "work/mapleview.html",
+      text: "A custom home in Mapleton oriented to sweeping views of Maple Mountain, with a welcoming front porch and an energy-efficient envelope." }
   };
 
   /* One list per story position, top to bottom on the page */
@@ -65,7 +68,7 @@
     ["creamery", "rodizio", "porters", "forge", "contrast"],                          /* retail & restaurants */
     ["pax", "harding", "enclave", "shoreline", "woodside"],                           /* multi-family */
     ["halvorsen", "patey", "halvorsen", "madison", "halvorsen", "fifthward"],         /* civic, aviation & preservation */
-    ["valleyview", "payson"]                                                          /* residential */
+    ["valleyview", "mapleview", "payson"]                                             /* residential */
   ];
 
   var START = Date.UTC(2026, 11, 14);            /* Monday 14 Dec 2026: set 1 begins */
