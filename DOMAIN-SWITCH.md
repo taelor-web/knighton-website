@@ -25,8 +25,8 @@ A records, `MS=ms12011913`, and the Squarespace Domain Connect preset.
 - [x] Verify the domain on GitHub (account Settings → Pages → Verified domains).
 - [x] Add `CNAME` file (commit "Add CNAME for knightonarchitecture.com").
 - [x] Replace the Squarespace website records with GitHub's (above).
-- [ ] HTTPS certificate issued, then **Enforce HTTPS** ticked (repo Settings → Pages).
-- [ ] Test `http://`, `https://`, `www.` and bare domain all land on
+- [x] HTTPS certificate issued (2026-12-14, auto-renews), then **Enforce HTTPS** ticked.
+- [x] Test `http://`, `https://`, `www.` and bare domain all land on
       `https://knightonarchitecture.com/`.
 - [ ] Submit `https://knightonarchitecture.com/sitemap.xml` in Google Search Console.
 - [ ] Spot-check pages and old Google result links for a few days.

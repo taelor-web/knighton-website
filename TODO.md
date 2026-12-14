@@ -5,7 +5,7 @@ See `DOMAIN-SWITCH.md` for the cutover itself.
 
 ## After go-live (site went live 2026-12-10)
 
-- [ ] Finish the HTTPS / Search Console items in `DOMAIN-SWITCH.md`.
+- [ ] Submit the sitemap in Google Search Console (see `DOMAIN-SWITCH.md`).
 - [ ] Cancel the Squarespace **website** plan after a week or two of clean
       running. Keep the domain registration.
 
