@@ -45,18 +45,24 @@ The people using this are mostly not technical. Talk in plain words ("your draft
    - Try `python -m http.server 8000` first, or `python3 -m http.server 8000` on a Mac.
    - If Python isn't installed (common on Windows), run `powershell -ExecutionPolicy Bypass -File tools/preview-server.ps1` instead.
    - Tell them the address to open: `http://localhost:8000/<page>`.
-2. **Take screenshots** of each changed page at desktop (1440px) and phone (390px) width, and show them in the chat. Look at them yourself first and fix anything broken.
+2. **Show the live draft page inside the Claude app**, so they see it beside the chat and can scroll and click through it.
+   - In the Claude desktop app, open the page in the built-in browser pane (`preview_start` with the localhost URL).
+   - Bring the pane forward (`show_pane` with "preview").
+   - Scroll to the part that changed.
+   - With several changed pages, open each in its own tab, or navigate between them as the person asks.
+   - If there's no browser pane (for example in a plain terminal), skip this step. The screenshots and the address cover it.
+3. **Take screenshots** of each changed page at desktop (1440px) and phone (390px) width, and show them in the chat. Look at them yourself first and fix anything broken.
    - On Windows with Chrome, run `powershell -ExecutionPolicy Bypass -File tools/screenshot.ps1 -Urls <url> -OutDir <temp folder> -Width 1440` and again with `-Width 390 -Height 844`.
      - Add `-Sel "<css selector>"` to crop to the changed part.
      - Keep the screenshots in a temp or scratch folder, never in the repo.
    - Otherwise, use the browser tools you have (for example the Claude app's browser pane), resized to 1440 and 390 wide.
    - Send the images with the file-sending tool if there is one.
-3. Give a short plain-language list, one line per change, naming the page:
+4. Give a short plain-language list, one line per change, naming the page:
 
    > **What changed:**
    > - Our Approach: "Ridgeline Scanning" now links to their website (opens in a new tab).
 
-4. End **every** preview with exactly:
+5. End **every** preview with exactly:
 
    > Want any changes? Say **publish** to make this live, or **discard** to throw it away.
 
