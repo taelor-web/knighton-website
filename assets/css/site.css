@@ -330,6 +330,8 @@ p { margin: 0 0 1em; }
 /* A pair of photos side by side under a project's text (The Madison: before and after) */
 .project-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
 .project-pair img { width: 100%; aspect-ratio: 4/3; object-fit: cover; cursor: zoom-in; }
+.project-pair.one { grid-template-columns: 1fr; }
+.project-pair.one img { aspect-ratio: 16/9; }
 
 /* ---------- team bio ---------- */
 .bio-band { background: var(--ka-green); height: calc(var(--header-h) + 100px); }
